@@ -1,0 +1,62 @@
+[gd_scene load_steps=4 format=3 uid="uid://d4dhjgq00pp2f"]
+
+[ext_resource type="Script" path="res://infinite_button.gd" id="1_agm87"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_625xw"]
+font_size = 51
+
+[sub_resource type="LabelSettings" id="LabelSettings_fufp2"]
+font_size = 26
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_agm87")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -333.0
+offset_top = -235.0
+offset_right = 353.0
+offset_bottom = 214.0
+color = Color(0.396889, 0.396889, 0.396889, 1)
+
+[node name="title" type="Label" parent="."]
+layout_mode = 0
+offset_left = -133.0
+offset_top = -216.0
+offset_right = 147.0
+offset_bottom = -144.0
+text = "Mode Infini"
+label_settings = SubResource("LabelSettings_625xw")
+
+[node name="text" type="Label" parent="."]
+layout_mode = 0
+offset_left = -282.0
+offset_top = -133.0
+offset_right = 300.0
+offset_bottom = 178.0
+text = "Dans le mode infini, vous devez éviter les 
+blocs le plus longtemps possible pour 
+obtenir le plus de points possible.
+
+Vous pouvez vous split 3 fois."
+label_settings = SubResource("LabelSettings_fufp2")
+text_overrun_behavior = 3
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.13
+anchor_bottom = 0.069
+offset_left = -83.0
+offset_top = 108.0
+offset_right = -40.76
+offset_bottom = 120.288
+text = "Commencer"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

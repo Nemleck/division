@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://cxfwgub6c7xc5"]
+
+[ext_resource type="Script" path="res://game.gd" id="1_02gsd"]
+[ext_resource type="PackedScene" uid="uid://yurex2boknsu" path="res://player.tscn" id="1_y4aaj"]
+[ext_resource type="Script" path="res://damage_ui.gd" id="3_5i7og"]
+[ext_resource type="Script" path="res://camera.gd" id="4_kleo7"]
+[ext_resource type="PackedScene" uid="uid://co4yellvbtjhv" path="res://obstacle.tscn" id="5_a1yi6"]
+
+[node name="game" type="Node2D"]
+script = ExtResource("1_02gsd")
+
+[node name="Player" parent="." instance=ExtResource("1_y4aaj")]
+position = Vector2(100, 325)
+
+[node name="damage_UI" type="ColorRect" parent="."]
+offset_left = -17.0
+offset_top = -16.0
+offset_right = 1177.0
+offset_bottom = 662.0
+color = Color(1, 0, 0, 1)
+script = ExtResource("3_5i7og")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+offset = Vector2(575, 325)
+script = ExtResource("4_kleo7")
+
+[node name="obstacles" type="Node2D" parent="."]
+
+[node name="Obstacle" parent="obstacles" instance=ExtResource("5_a1yi6")]
+position = Vector2(1045, 117)
+scale = Vector2(2.015, 2.015)

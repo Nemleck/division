@@ -1,0 +1,67 @@
+[gd_scene load_steps=6 format=3 uid="uid://cxfwgub6c7xc5"]
+
+[ext_resource type="Script" path="res://game.gd" id="1_02gsd"]
+[ext_resource type="PackedScene" uid="uid://yurex2boknsu" path="res://player.tscn" id="1_y4aaj"]
+[ext_resource type="Script" path="res://damage_ui.gd" id="3_5i7og"]
+[ext_resource type="Script" path="res://camera.gd" id="4_kleo7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vqtkt"]
+font_size = 101
+
+[node name="game" type="Node2D"]
+scale = Vector2(0.506004, 0.506004)
+script = ExtResource("1_02gsd")
+
+[node name="background" type="ColorRect" parent="."]
+offset_right = 2284.0
+offset_bottom = 1291.0
+scale = Vector2(1.22649, 1.3093)
+color = Color(2.93598e-06, 0.667159, 0.47212, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Player" parent="." instance=ExtResource("1_y4aaj")]
+position = Vector2(246, 550)
+
+[node name="obstacles" type="Node2D" parent="."]
+
+[node name="damage_UI" type="ColorRect" parent="."]
+offset_right = 2793.0
+offset_bottom = 1579.0
+scale = Vector2(0.708, 0.708)
+color = Color(1, 0, 0, 1)
+script = ExtResource("3_5i7og")
+metadata/_edit_use_anchors_ = true
+
+[node name="score" type="Label" parent="."]
+offset_left = 202.0
+offset_top = 14.0
+offset_right = 935.0
+offset_bottom = 161.0
+text = "0"
+label_settings = SubResource("LabelSettings_vqtkt")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(5, -5)
+anchor_mode = 0
+limit_left = -100000000
+limit_top = -100000000
+limit_right = 100000000
+limit_bottom = 100000000
+script = ExtResource("4_kleo7")
+
+[node name="money" type="Label" parent="."]
+anchors_preset = -1
+anchor_left = 0.582538
+anchor_top = -0.0680272
+anchor_right = 0.582538
+anchor_bottom = -0.0680272
+offset_left = 831.0
+offset_top = 18.0
+offset_right = 1564.0
+offset_bottom = 165.0
+text = "0"
+label_settings = SubResource("LabelSettings_vqtkt")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true

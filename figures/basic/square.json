@@ -1,0 +1,6 @@
+{
+	"scenes": [
+		{"name": "square", "pos": [0,0], "size": 80},
+		{"name": "square", "pos": [-45,10], "size": 10}
+	]
+}
